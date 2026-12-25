@@ -13,7 +13,7 @@ input{width:76px;text-align:center}
 <nav><a href="index.html">← 교안</a><button id="prev" type="button">◀ 이전</button><input id="no" type="number" aria-label="슬라이드 번호"><span id="total"></span><button id="next" type="button">다음 ▶</button><button id="full" type="button">⛶ 전체 화면</button></nav>
 <script>
 var S=[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122],k=0,$=function(i){return document.getElementById(i)};
-function show(i){k=Math.max(0,Math.min(S.length-1,i));var n=S[k];$('img').src='slides/'+n+'.jpg';$('img').alt='슬라이드 '+n;$('no').value=n;$('total').textContent='/ '+S[S.length-1];$('cover').hidden=n!==5;history.replaceState(null,'','#'+n);if(S[k+1])new Image().src='slides/'+S[k+1]+'.jpg'}
+function show(i){k=Math.max(0,Math.min(S.length-1,i));var n=S[k];$('img').src='slides/'+n+'.jpg'+(n===7?'?v=2':'');$('img').alt='슬라이드 '+n;$('no').value=n;$('total').textContent='/ '+S[S.length-1];$('cover').hidden=n!==5;history.replaceState(null,'','#'+n);if(S[k+1])new Image().src='slides/'+S[k+1]+'.jpg'}
 function goNum(n){var i=S.findIndex(function(x){return x>=n});show(i<0?S.length-1:i)}
 function next(){if(!$('cover').hidden){$('cover').hidden=true;return}show(k+1)}
 $('next').onclick=next;$('prev').onclick=function(){show(k-1)};$('frame').onclick=next;
